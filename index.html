@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nhật Bản – Hành trình khám phá</title>
+    <meta name="claude:search"
+        content="Website giới thiệu du lịch Nhật Bản bằng tiếng Việt. Gồm các mục mùa, điểm đến, lịch sử, ẩm thực, poster, video, bản đồ, nhân vật, trò chơi đố vui và trình chiếu. Giao diện responsive, hỗ trợ chế độ sáng và tối.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+JP:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --sf: #fff;
+            --tx: #1c2233;
+            --mu: #5d6578;
+            --ac: #c8283c;
+            --in: #25335a;
+            --sk: #e9a3b3;
+            --ln: #dde1ea;
+            --hd: rgba(246, 247, 249, .9);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #121624;
+                --sf: #1b2136;
+                --tx: #eef0f6;
+                --mu: #a2a9bd;
+                --ac: #ef5a6f;
+                --in: #9db0ee;
+                --ln: #2d3550;
+                --hd: rgba(18, 22, 36, .9);
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #121624;
+            --sf: #1b2136;
+            --tx: #eef0f6;
+            --mu: #a2a9bd;
+            --ac: #ef5a6f;
+            --in: #9db0ee;
+            --ln: #2d3550;
+            --hd: rgba(18, 22, 36, .9);
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px))
+        }
+
+        body {
+            font-family: "Be Vietnam Pro", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--tx);
+            line-height: 1.65
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--hd);
+            z-index: 60
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--ac);
+            outline-offset: 2px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 50;
+            background: var(--hd);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .bar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .logo {
+            font: 900 1.2rem "Noto Serif JP", serif;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .logo i {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--ac)
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            display: block;
+            padding: 6px 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .92rem
+        }
+
+        nav a:hover,
+        nav a.on {
+            background: var(--ac);
+            color: #fff
+        }
+
+        .tools {
+            display: flex;
+            gap: 8px
+        }
+
+        .btn {
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            color: var(--tx);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        #menu {
+            display: none
+        }
+
+        @media (max-width:1050px) {
+            #menu {
+                display: block
+            }
+
+            nav {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 100%;
+                background: var(--bg);
+                border-bottom: 1px solid var(--ln);
+                display: none;
+                padding: 8px 20px 16px
+            }
+
+            nav.open {
+                display: block
+            }
+
+            nav ul {
+                flex-direction: column
+            }
+        }
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 72px 20px
+        }
+
+        h2 {
+            font: 900 clamp(1.8rem, 4vw, 2.6rem)/1.2 "Noto Serif JP", "Be Vietnam Pro", serif;
+            margin-bottom: 8px
+        }
+
+        .sub {
+            color: var(--mu);
+            max-width: 60ch;
+            margin-bottom: 28px
+        }
+
+        .hero {
+            min-height: 88vh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: none;
+            padding: 60px 20px;
+            background-image: url(https://i.pinimg.com/736x/ab/e6/76/abe6769d305407f529baa303cc665199.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .sun {
+            position: absolute;
+            width: min(70vmin, 520px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--ac);
+            opacity: .92;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .hero .in {
+            position: relative;
+            color: #fff
+        }
+
+        .hero .kj {
+            font: 900 clamp(5rem, 22vw, 12rem)/1 "Noto Serif JP", serif;
+            letter-spacing: .05em
+        }
+
+        .hero h1 {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            font-weight: 800
+        }
+
+        .hero p {
+            max-width: 44ch;
+            margin: 12px auto 24px
+        }
+
+        .cta {
+            display: inline-block;
+            background: var(--tx);
+            color: var(--bg);
+            padding: 12px 24px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            padding: 20px
+        }
+
+        .card .em {
+            font-size: 2.4rem
+        }
+
+        .card h3 {
+            margin: 6px 0 4px;
+            font-size: 1.1rem
+        }
+
+        .card p {
+            color: var(--mu);
+            font-size: .95rem
+        }
+
+        .dcard {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s ease, box-shadow .25s ease
+        }
+
+        .dcard:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .1)
+        }
+
+        .dcard img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block
+        }
+
+        .dcard .dbody {
+            padding: 16px 20px 20px
+        }
+
+        .dcard h3 {
+            margin: 0 0 4px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .tabs button {
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            color: var(--tx);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .tabs button[aria-pressed=true] {
+            background: var(--in);
+            color: var(--bg);
+            border-color: var(--in)
+        }
+
+        .tl {
+            border-left: 3px solid var(--ac);
+            padding-left: 22px;
+            display: grid;
+            gap: 22px;
+            max-width: 760px
+        }
+
+        .tl div {
+            position: relative
+        }
+
+        .tl div::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 8px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--ac)
+        }
+
+        .tl b {
+            color: var(--ac)
+        }
+
+        .poster-wrap {
+            max-width: 540px;
+            margin: 0 auto
+        }
+
+        .poster-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid var(--ln);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .14)
+        }
+
+        .video-player {
+            width: 100%;
+            max-width: 960px;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid var(--ln);
+            background: #000;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .12)
+        }
+
+        .map-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid var(--ln);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .08)
+        }
+
+        .game-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center
+        }
+
+        .game-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--ac);
+            color: #fff;
+            border: 0;
+            border-radius: 99px;
+            padding: 12px 24px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .15s ease, opacity .15s ease
+        }
+
+        .game-btn:hover {
+            transform: translateY(-1px);
+            opacity: .92
+        }
+
+        .game-frame-wrap {
+            margin-top: 20px;
+            background: #0b1020;
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 980px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .14)
+        }
+
+        .game-frame-wrap[hidden] {
+            display: none
+        }
+
+        .game-frame-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #121830;
+            color: #e8ecf8;
+            font-size: .9rem
+        }
+
+        .game-frame-bar a {
+            color: #9db0ee;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .game-frame-bar a:hover {
+            text-decoration: underline
+        }
+
+        #game-frame {
+            width: 100%;
+            height: clamp(320px, 68vw, 680px);
+            border: 0;
+            display: block;
+            background: #0b1020
+        }
+
+        .slide {
+            background: var(--in);
+            color: #fff;
+            border-radius: 18px;
+            padding: clamp(24px, 5vw, 56px);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .slide h3 {
+            font: 900 clamp(1.5rem, 4vw, 2.4rem)/1.2 "Noto Serif JP", "Be Vietnam Pro", serif;
+            margin-bottom: 12px
+        }
+
+        .slide li {
+            margin-left: 20px
+        }
+
+        .ctl {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mu);
+            padding: 32px 20px;
+            border-top: 1px solid var(--ln)
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="bar">
+            <a class="logo" href="#top"><i></i>Nihon</a>
+            <nav id="nav" aria-label="Menu chính">
+                <ul>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#history">History</a></li>
+                    <li><a href="#food">Food</a></li>
+                    <li><a href="#poster">Poster</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#map">Map</a></li>
+                    <li><a href="#character">Character</a></li>
+                    <li><a href="#game">Game</a></li>
+                    <li><a href="#presentation">Presentation</a></li>
+                </ul>
+            </nav>
+            <div class="tools"><button class="btn" id="theme" aria-label="Đổi giao diện sáng/tối">🌓</button><button
+                    class="btn" id="menu" aria-label="Mở menu" aria-expanded="false">☰</button></div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="sun" aria-hidden="true"></div>
+            <div class="in">
+                <div class="kj">日本</div>
+                <h1>Nhật Bản, xứ sở mặt trời mọc</h1>
+                <p>Từ hoa anh đào đến tuyết trắng, từ Tokyo rực rỡ đến Kyoto cổ kính. Chọn mục bất kỳ để bắt đầu.</p><a
+                    class="cta" href="#destinations">Khám phá ngay</a>
+            </div>
+        </section>
+
+        <section id="destinations">
+            <h2>Destinations – Điểm đến</h2>
+            <p class="sub">Những nơi đáng đưa vào lịch trình đầu tiên.</p>
+            <div class="tabs" id="dtabs"></div>
+            <div class="grid" id="dgrid"></div>
+        </section>
+
+        <section id="history">
+            <h2>History – Lịch sử</h2>
+            <p class="sub">Vài mốc lớn giúp bạn hiểu vì sao Nhật Bản có diện mạo như ngày nay.</p>
+            <div class="tl">
+                <div><b>Khoảng 14.000 TCN</b> – Văn hóa Jōmon, một trong những nền gốm sớm nhất thế giới.</div>
+                <div><b>794</b> – Kinh đô dời về Heian-kyō (Kyoto), mở đầu thời kỳ hoàng kim của cung đình.</div>
+                <div><b>1185 – 1868</b> – Thời đại Samurai: các Mạc phủ Kamakura, Muromachi và Edo nắm quyền.</div>
+                <div><b>1603</b> – Tokugawa Ieyasu lập Mạc phủ Edo, mở ra hơn 250 năm hòa bình.</div>
+                <div><b>1868</b> – Duy tân Minh Trị, Nhật Bản hiện đại hóa nhanh chóng.</div>
+                <div><b>1964</b> – Olympic Tokyo và tàu Shinkansen đầu tiên ra mắt.</div>
+            </div>
+        </section>
+
+        <section id="food">
+            <h2>Food – Ẩm thực</h2>
+            <p class="sub">Ăn là lý do đủ tốt để bay sang Nhật.</p>
+            <div class="grid">
+                <div class="card dcard">
+                    <img src="images/sushi.jpg" alt="Sushi" loading="lazy">
+                    <div class="dbody">
+                        <h3>Sushi</h3>
+                        <p>Cơm giấm với hải sản tươi. Thử ở chợ Toyosu (Tokyo) hoặc quán băng chuyền.</p>
+                    </div>
+                </div>
+                <div class="card dcard">
+                    <img src="images/ramen.jpg" alt="Ramen" loading="lazy">
+                    <div class="dbody">
+                        <h3>Ramen</h3>
+                        <p>Mỗi vùng một nước dùng: tonkotsu ở Fukuoka, miso ở Sapporo.</p>
+                    </div>
+                </div>
+                <div class="card dcard">
+                    <img src="images/tempura.jpg" alt="Tempura" loading="lazy">
+                    <div class="dbody">
+                        <h3>Tempura</h3>
+                        <p>Tôm và rau chiên giòn nhẹ, chấm nước tentsuyu với củ cải bào.</p>
+                    </div>
+                </div>
+                <div class="card dcard">
+                    <img src="images/takoyaki.jpg" alt="Takoyaki" loading="lazy">
+                    <div class="dbody">
+                        <h3>Takoyaki</h3>
+                        <p>Bánh bạch tuộc nóng hổi, đặc sản đường phố Osaka.</p>
+                    </div>
+                </div>
+                <div class="card dcard">
+                    <img src="images/matcha.jpg" alt="Matcha" loading="lazy">
+                    <div class="dbody">
+                        <h3>Matcha</h3>
+                        <p>Trà xanh nghiền mịn, ngon nhất ở Uji gần Kyoto.</p>
+                    </div>
+                </div>
+                <div class="card dcard">
+                    <img src="images/wagashi.jpg" alt="Wagashi" loading="lazy">
+                    <div class="dbody">
+                        <h3>Wagashi</h3>
+                        <p>Bánh ngọt truyền thống, thường đi kèm trà trong mùa hoa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="poster">
+            <h2>Poster</h2>
+            <p class="sub">Poster du lịch Nhật Bản kết hợp phong cách tranh khắc gỗ hiện đại.</p>
+            <div class="poster-wrap">
+                <img class="poster-img" src="images/poster-japan.jpg" alt="Poster du lịch Nhật Bản" loading="lazy">
+            </div>
+        </section>
+
+        <section id="video">
+            <h2>Video</h2>
+            <p class="sub">Video tổng hợp hành trình khám phá Nhật Bản.</p>
+            <video class="video-player" controls preload="metadata" playsinline>
+                <source src="images/Video-ghep.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+        </section>
+
+        <section id="map">
+            <h2>Map – Bản đồ</h2>
+            <p class="sub">Bản đồ minh họa hành trình du lịch Nhật Bản.</p>
+            <img class="map-img" src="images/map-japan.jpg" alt="Bản đồ du lịch Nhật Bản" loading="lazy">
+        </section>
+
+        <section id="character">
+            <h2>Character – Nhân vật</h2>
+            <p class="sub">Thiết kế nhân vật minh họa cho hành trình.</p>
+            <img class="map-img" src="images/character.jpg" alt="Nhân vật" loading="lazy">
+        </section>
+
+        <section id="game">
+            <h2>Game – Pixel Fighter</h2>
+            <p class="sub">Game đối kháng 2D pixel art. Nhấn nút bên dưới để mở và chơi ngay.</p>
+            <div class="game-actions">
+                <button class="game-btn" id="play-game" type="button">▶ Chơi game</button>
+                <a class="btn" href="game.html" target="_blank" rel="noopener">↗ Mở toàn màn hình</a>
+            </div>
+            <div class="game-frame-wrap" id="game-wrap" hidden>
+                <div class="game-frame-bar">
+                    <span>🎮 Pixel Fighter</span>
+                    <div class="tools">
+                        <a class="btn" style="padding:4px 10px;font-size:.82rem;background:#1c2547;color:#eef0f6;border-color:#2d3a68" href="game.html" target="_blank" rel="noopener">Toàn màn hình</a>
+                        <button class="btn" style="padding:4px 10px;font-size:.82rem;background:#1c2547;color:#eef0f6;border-color:#2d3a68" id="close-game" type="button">✕ Đóng</button>
+                    </div>
+                </div>
+                <iframe id="game-frame" title="Pixel Fighter" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <section id="presentation">
+            <h2>Presentation – Trình chiếu</h2>
+            <p class="sub">Bộ slide ngắn tóm tắt chuyến đi. Dùng nút hoặc phím ← → để chuyển.</p>
+            <div class="slide" id="slide" aria-live="polite"></div>
+            <div class="ctl"><button class="btn" id="prev">‹ Trước</button><span id="pg"></span><button class="btn"
+                    id="next">Sau ›</button></div>
+        </section>
+    </main>
+    <footer>© 2026 Nihon – Website giới thiệu du lịch Nhật Bản</footer>
+
+    <script>
+        const $ = s => document.querySelector(s);
+        /* Menu & theme */
+        const nav = $('#nav'), mb = $('#menu');
+        mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) };
+        nav.querySelectorAll('a').forEach(a => a.onclick = () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false) });
+        $('#theme').onclick = () => { const d = document.documentElement, dark = matchMedia('(prefers-color-scheme:dark)').matches; const cur = d.dataset.theme || (dark ? 'dark' : 'light'); d.dataset.theme = cur === 'dark' ? 'light' : 'dark' };
+        const links = [...nav.querySelectorAll('a')];
+        new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-40% 0px -55% 0px' }).observe && document.querySelectorAll('section[id]').forEach(s => { });
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+
+        /* Destinations */
+        const D = [
+            { n: 'Tokyo', e: '🗼', t: 'Thành phố', img: 'images/tokyo.jpg', d: 'Thủ đô sôi động: Shibuya, Asakusa, Akihabara.' },
+            { n: 'Kyoto', e: '⛩️', t: 'Văn hóa', img: 'images/kyoto.jpg', d: 'Cố đô với hơn 1.600 ngôi đền và khu phố Gion.' },
+            { n: 'Osaka', e: '🏯', t: 'Thành phố', img: 'images/osaka.jpg', d: 'Thủ phủ ẩm thực với Dotonbori và lâu đài Osaka.' },
+            { n: 'Núi Phú Sĩ', e: '🗻', t: 'Thiên nhiên', img: 'images/mount-fuji.jpg', d: 'Ngọn núi cao 3.776 m, biểu tượng quốc gia.' },
+            { n: 'Nara', e: '🦌', t: 'Văn hóa', img: 'images/nara.jpg', d: 'Công viên nai tự do và tượng Đại Phật Todai-ji.' },
+            { n: 'Hokkaido', e: '🏔️', t: 'Thiên nhiên', img: 'images/hokkaido.jpg', d: 'Hoa oải hương, tuyết dày và hải sản tươi.' },
+            { n: 'Hiroshima', e: '🕊️', t: 'Văn hóa', img: 'images/hiroshima.jpg', d: 'Công viên Hòa bình và đảo Miyajima.' },
+            { n: 'Okinawa', e: '🏝️', t: 'Thiên nhiên', img: 'images/okinawa.jpg', d: 'Biển xanh, san hô và văn hóa Ryukyu.' }];
+        let df = 'Tất cả';
+        function rd() {
+            const ts = ['Tất cả', ...new Set(D.map(x => x.t))];
+            $('#dtabs').innerHTML = ts.map(t => `<button aria-pressed="${t === df}">${t}</button>`).join('');
+            $('#dtabs').querySelectorAll('button').forEach(b => b.onclick = () => { df = b.textContent; rd() });
+            $('#dgrid').innerHTML = D.filter(x => df === 'Tất cả' || x.t === df).map(x => `<div class="card dcard"><img src="${x.img}" alt="${x.n}" loading="lazy"><div class="dbody"><h3>${x.n}</h3><p>${x.d}</p></div></div>`).join('')
+        }
+        rd();
+
+        /* Game */
+        const playBtn = $('#play-game'), closeBtn = $('#close-game'), gameWrap = $('#game-wrap'), gameFrame = $('#game-frame');
+        playBtn.onclick = () => {
+            if (!gameFrame.getAttribute('src')) gameFrame.setAttribute('src', 'game.html');
+            gameWrap.hidden = false;
+            playBtn.textContent = '▶ Đang chơi game';
+            gameFrame.onload = () => gameFrame.focus();
+            gameWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        closeBtn.onclick = () => {
+            gameWrap.hidden = true;
+            gameFrame.removeAttribute('src');
+            playBtn.textContent = '▶ Chơi game';
+        };
+
+        /* Presentation */
+        const SL = [['Nhật Bản trong 1 phút', 'Quần đảo hơn 6.800 đảo, dân số khoảng 124 triệu, thủ đô Tokyo.'], ['Thời điểm đẹp nhất', 'Xuân (hoa anh đào) và thu (lá đỏ) là hai mùa đông khách nhất.'], ['Đi lại', 'Mua thẻ IC (Suica/Pasmo) cho tàu điện. Dùng Shinkansen cho quãng đường xa.'], ['Lịch trình gợi ý 7 ngày', 'Tokyo (3 ngày) → Kyoto (2 ngày) → Osaka (2 ngày).'], ['Lưu ý văn hóa', 'Cúi chào lịch sự, giữ yên lặng trên tàu, không bo tiền, mang theo rác về.']];
+        let pi = 0;
+        function rp() { $('#slide').innerHTML = `<h3>${SL[pi][0]}</h3><p>${SL[pi][1]}</p>`; $('#pg').textContent = `${pi + 1} / ${SL.length}` }
+        const go = d => { pi = (pi + d + SL.length) % SL.length; rp() };
+        $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+        addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) });
+        rp();
+    </script>
+</body>
+
+</html>
